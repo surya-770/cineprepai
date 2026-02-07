@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CinePrep Ai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      body { 
+        font-family: 'Inter', sans-serif; 
+        background-color: #020617; /* Slate 950 */
+        color: #f8fafc;
+        overflow: hidden; /* Prevent scroll on body level for full app feeling */
+      }
+      
+      /* --- PRO SCROLLBAR --- */
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+      ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.3); border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(59, 130, 246, 0.6); }
+
+      /* --- ANIMATIONS --- */
+      
+      /* Moving Gradient Background */
+      @keyframes gradient-move {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      
+      /* Floating Elements */
+      @keyframes float {
+        0% { transform: translateY(0px) rotate(0deg); }
+        33% { transform: translateY(-15px) rotate(2deg); }
+        66% { transform: translateY(10px) rotate(-1deg); }
+        100% { transform: translateY(0px) rotate(0deg); }
+      }
+
+      /* Entrance Animations */
+      @keyframes slide-in-bottom {
+        0% { transform: translateY(50px); opacity: 0; filter: blur(10px); }
+        100% { transform: translateY(0); opacity: 1; filter: blur(0); }
+      }
+      
+      @keyframes pop-in {
+        0% { transform: scale(0.8); opacity: 0; }
+        60% { transform: scale(1.05); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      @keyframes scanline {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+      }
+
+      /* Utility Classes for Animation */
+      .animate-gradient {
+        background-size: 400% 400%;
+        animation: gradient-move 15s ease infinite;
+      }
+      
+      .animate-float { animation: float 6s ease-in-out infinite; }
+      .animate-float-delayed { animation: float 8s ease-in-out infinite 2s; }
+      
+      .animate-entrance { animation: slide-in-bottom 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; }
+      .animate-pop { animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; }
+      
+      .delay-100 { animation-delay: 100ms; }
+      .delay-200 { animation-delay: 200ms; }
+      .delay-300 { animation-delay: 300ms; }
+      .delay-500 { animation-delay: 500ms; }
+      
+      /* --- GLASSMORPHISM & VISUALS --- */
+      
+      .glass-morphism {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      .glass-card-hover {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .glass-card-hover:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.3);
+        border-color: rgba(59, 130, 246, 0.4);
+        background: rgba(30, 41, 59, 0.8);
+      }
+      
+      .text-glow {
+        text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+      }
+      
+      .neon-border {
+        position: relative;
+        overflow: hidden;
+      }
+      .neon-border::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+        transform: translateX(-100%);
+        animation: shimmer 3s infinite;
+      }
+      
+      @keyframes shimmer {
+        100% { transform: translateX(100%); }
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "jspdf": "https://esm.sh/jspdf@^4.1.0",
+    "jspdf-autotable": "https://esm.sh/jspdf-autotable@^5.0.7",
+    "mammoth": "https://esm.sh/mammoth@^1.8.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-[#020617] text-slate-100 antialiased overflow-hidden selection:bg-cyan-500/30 selection:text-cyan-100">
+    <div id="root"></div>
+  </body>
+</html>
